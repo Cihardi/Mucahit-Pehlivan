@@ -1,40 +1,200 @@
-<section id="iban-card" style="max-width:420px;margin:20px auto;padding:16px;border-radius:16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);color:#ffffff;font-family:system-ui,-apple-system,sans-serif;">
-  <div style="font-size:12px;letter-spacing:0.08em;opacity:0.75;margin-bottom:6px;">IBAN</div>
-  <div id="iban-text" style="font-size:16px;font-weight:600;letter-spacing:0.04em;word-break:break-all;margin-bottom:12px;">
-    TR91 0015 7000 0000 0098 5389 37
-  </div>
-  <button id="copy-iban-btn" type="button" style="width:100%;padding:12px 14px;border:0;border-radius:12px;background:#ffffff;color:#111827;font-size:15px;font-weight:600;cursor:pointer;">
-    IBAN Kopyala
-  </button>
-  <div id="iban-status" style="font-size:13px;margin-top:8px;min-height:18px;opacity:0.9;"></div>
-</section>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mücahit Pehlivan</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #1b2856;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      padding: 36px 18px 48px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: #0d1224;
+      border: 3px solid rgba(255,255,255,0.45);
+      margin-bottom: 4px;
+    }
+    .quick-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .quick-btn {
+      width: 56px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.14);
+      color: #ffffff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    h1 {
+      margin: 4px 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .btn {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #111827;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn.wa-badge::before {
+      content: "W";
+      background: #22c55e;
+      color: #ffffff;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .btn.g-badge::before {
+      content: "G";
+      background: #3b82f6;
+      color: #ffffff;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .iban-box {
+      width: 100%;
+      margin-top: 6px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .iban-label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      opacity: 0.78;
+      margin-bottom: 6px;
+    }
+    .iban-num {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+    .iban-status {
+      margin-top: 8px;
+      font-size: 13px;
+      min-height: 18px;
+      color: #86efac;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="avatar"></div>
+    <div class="quick-row">
+      <a class="quick-btn" href="tel:+905531854209">Ara</a>
+      <a class="quick-btn" href="https://wa.me/905531854209" target="_blank" rel="noopener">WA</a>
+      <a class="quick-btn" href="https://www.google.com/maps/search/?api=1&query=M%C3%BCcahit+Pehlivan" target="_blank" rel="noopener">G</a>
+    </div>
+    <h1>Mücahit Pehlivan</h1>
 
-<script>
-  (function () {
-    const btn = document.getElementById("copy-iban-btn");
-    const status = document.getElementById("iban-status");
-    const ibanFormatted = "TR91 0015 7000 0000 0098 5389 37";
-    const ibanPlain = "TR910015700000000098538937";
+    <button class="btn" type="button" onclick="downloadVcf()">+ Rehbere Ekle</button>
+    <a class="btn wa-badge" href="https://wa.me/905531854209" target="_blank" rel="noopener">Whatsapp'tan Yaz</a>
+    <a class="btn g-badge" href="https://www.google.com/maps/search/?api=1&query=M%C3%BCcahit+Pehlivan" target="_blank" rel="noopener">Google'da Puan Ver</a>
 
-    btn.addEventListener("click", async function () {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(ibanFormatted);
-        } else {
-          const ta = document.createElement("textarea");
-          ta.value = ibanPlain;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-        }
-        status.textContent = "IBAN kopyalandı.";
-      } catch (e) {
-        status.textContent = "Otomatik kopyalanamadı; metni basılı tutup kopyala.";
+    <section class="iban-box">
+      <div class="iban-label">IBAN</div>
+      <div class="iban-num">TR91 0015 7000 0000 0098 5389 37</div>
+      <button class="btn" type="button" onclick="copyIban()">IBAN Kopyala</button>
+      <div class="iban-status" id="iban-status"></div>
+    </section>
+  </main>
+
+  <script>
+    function copyIban() {
+      const text = "TR91 0015 7000 0000 0098 5389 37";
+      const status = document.getElementById("iban-status");
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () {
+          status.textContent = "IBAN kopyalandı.";
+        }).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
       }
-    });
-  })();
-</script>
+      function fallbackCopy() {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          status.textContent = "IBAN kopyalandı.";
+        } catch (e) {
+          status.textContent = "Kopyalanamadı, basılı tutup kopyala.";
+        }
+        document.body.removeChild(ta);
+      }
+    }
+
+    function downloadVcf() {
+      const vcf = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Pehlivan;Mücahit;;;",
+        "FN:Mücahit Pehlivan",
+        "TEL;TYPE=CELL:+905531854209",
+        "NOTE:IBAN: TR91 0015 7000 0000 0098 5389 37",
+        "END:VCARD"
+      ].join("\n");
+      const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Mucahit-Pehlivan.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
